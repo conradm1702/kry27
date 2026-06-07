@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyrgyzstan 2027 — 10 Days in the Mountains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;700;900&family=Karla:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   ROOT & RESET
+───────────────────────────────────────── */
+:root {
+  --void: #080c0a;
+  --deep: #0d1410;
+  --surface: #131a16;
+  --card: #192019;
+  --border: rgba(255,255,255,0.07);
+  --green: #3dff7a;
+  --green-dim: #1a6b35;
+  --gold: #f0c060;
+  --gold-dim: #7a5e1a;
+  --snow: #e8f0ec;
+  --muted: #6a7a6e;
+  --text: #c8d8cc;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: 'Karla', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  background: linear-gradient(to bottom, rgba(8,12,10,0.95), transparent);
+  backdrop-filter: blur(8px);
+}
+
+.nav-logo {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--snow); }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 48px 80px;
+  overflow: hidden;
+}
+
+/* animated mountain canvas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(13,20,16,0.98) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(61,255,122,0.04) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(52px, 9vw, 120px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -3px;
+  color: var(--snow);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s forwards;
+}
+
+.hero-title span {
+  color: var(--green);
+  display: block;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.7s forwards;
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+}
+
+.hero-stat-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 32px;
+  font-weight: 200;
+  color: var(--snow);
+  line-height: 1;
+  display: block;
+}
+
+.hero-stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  right: 48px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeIn 1s 1.2s forwards;
+}
+
+.scroll-line {
+  width: 48px;
+  height: 1px;
+  background: var(--muted);
+  animation: scrollLine 2s 1.5s infinite;
+}
+
+/* ─────────────────────────────────────────
+   SECTION COMMON
+───────────────────────────────────────── */
+section {
+  padding: 120px 48px;
+}
+
+.section-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  color: var(--snow);
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 60px;
+}
+
+/* ─────────────────────────────────────────
+   ROUTE STRIP
+───────────────────────────────────────── */
+.route-strip {
+  background: var(--surface);
+  padding: 32px 48px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.route-stop {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.stop-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.stop-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--snow);
+  padding: 0 16px;
+}
+
+.route-connector {
+  width: 60px;
+  height: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.route-connector::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--muted);
+  border-right: 1px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.route-connector.train {
+  background: var(--gold-dim);
+  border-top: 1px dashed var(--gold);
+  height: 0;
+}
+
+.route-connector.horse {
+  border-top: 1px dashed #8b6030;
+  height: 0;
+}
+
+.transport-tag {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   DAYS
+───────────────────────────────────────── */
+#days { background: var(--deep); }
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.day-card {
+  background: var(--card);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.25s;
+  border: 1px solid var(--border);
+}
+
+.day-card:hover { background: #1e2a20; }
+
+.day-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--green-dim);
+  transition: background 0.25s;
+}
+
+.day-card:hover::before { background: var(--green); }
+
+.day-card.train-day::before { background: var(--gold-dim); }
+.day-card.train-day:hover::before { background: var(--gold); }
+
+.day-bg-num {
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.025);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.day-badge {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: rgba(61,255,122,0.08);
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.day-badge.train { background: rgba(240,192,96,0.08); color: var(--gold); }
+.day-badge.arrive { background: rgba(255,255,255,0.05); color: var(--muted); }
+
+.day-location {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--snow);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.day-date {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.day-activities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-activities li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #8a9e8e;
+  line-height: 1.5;
+}
+
+.act-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+.day-note {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--gold-dim);
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────
+   MAP SECTION
+───────────────────────────────────────── */
+#map-section {
+  background: var(--void);
+  padding: 120px 0;
+}
+
+#map-section .inner {
+  padding: 0 48px;
+}
+
+.map-container {
+  margin-top: 60px;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   BUDGET SECTION
+───────────────────────────────────────── */
+#budget { background: var(--deep); }
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.budget-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 40px;
+}
+
+.budget-card-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.budget-card-value {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 42px;
+  font-weight: 200;
+  color: var(--snow);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.budget-card-value span {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.budget-card-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.budget-table {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+}
+
+.budget-table th {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 16px 24px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.budget-table td {
+  padding: 16px 24px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.budget-table td:last-child {
+  text-align: right;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--snow);
+}
+
+.budget-table tr:last-child td {
+  background: rgba(61,255,122,0.04);
+  color: var(--green);
+  font-weight: 500;
+}
+
+.budget-table tr:last-child td:last-child {
+  color: var(--green);
+}
+
+.budget-note {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ─────────────────────────────────────────
+   PACKING SECTION
+───────────────────────────────────────── */
+#packing { background: var(--surface); }
+
+.packing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.pack-category {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 32px;
+}
+
+.pack-cat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pack-cat-icon { font-size: 20px; }
+
+.pack-cat-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--snow);
+  letter-spacing: -0.3px;
+}
+
+.pack-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pack-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #7a8e7e;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+}
+
+.pack-item:hover { color: var(--text); }
+
+.pack-check {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.pack-item.checked .pack-check {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.pack-item.checked .pack-check::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 0;
+  width: 5px; height: 9px;
+  border: 2px solid var(--void);
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+
+.pack-item.checked .pack-name {
+  text-decoration: line-through;
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+.pack-badge {
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.badge-must { background: rgba(220,60,60,0.12); color: #e06060; }
+.badge-rec { background: rgba(61,255,122,0.08); color: var(--green); }
+.badge-shared { background: rgba(240,192,96,0.08); color: var(--gold); }
+
+/* ─────────────────────────────────────────
+   TIPS SECTION
+───────────────────────────────────────── */
+#tips { background: var(--deep); }
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.tip-block {
+  padding: 32px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.tip-icon { font-size: 24px; margin-bottom: 16px; display: block; }
+
+.tip-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--snow);
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+
+.tip-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.tip-body li {
+  list-style: none;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+
+.tip-body li::before { content: '—'; color: var(--green); flex-shrink: 0; }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  background: var(--void);
+  border-top: 1px solid var(--border);
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--snow);
+  letter-spacing: -1px;
+}
+
+.footer-title span { color: var(--green); }
+
+.footer-meta {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─────────────────────────────────────────
+   MAP SVG
+───────────────────────────────────────── */
+.route-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scrollLine {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.4); opacity: 0.4; }
+}
+
+@keyframes mountainDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-8px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .hero { padding: 0 24px 60px; }
+  .days-grid { grid-template-columns: 1fr; }
+  .budget-grid { grid-template-columns: 1fr; }
+  .packing-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 16px; padding: 32px 24px; }
+  .hero-meta { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .route-strip { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KGZ 2027</div>
+  <ul class="nav-links">
+    <li><a href="#days">Days</a></li>
+    <li><a href="#map-section">Route</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#packing">Pack</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">10 Days · June 2027 · Group of 9</p>
+    <h1 class="hero-title">
+      Kyrgyz-<span>stan</span>
+    </h1>
+    <div class="hero-meta">
+      <p class="hero-desc">Horses at 3,000m. A Soviet-era train across the steppe. Yurts under zero light pollution. No museums, no itineraries — just mountains.</p>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">10</span>
+          <span class="hero-stat-label">Days</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">3016</span>
+          <span class="hero-stat-label">Metres</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">~$620</span>
+          <span class="hero-stat-label">In-country</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ROUTE STRIP -->
+<div class="route-strip">
+  <div class="route-stop"><div class="stop-dot"></div><span class="stop-name">Bishkek</span></div>
+  <div class="route-connector" style="position:relative"><span class="transport-tag">road</span></div>
+  <div class="route-stop"><div class="stop-dot"></div><span class="stop-name">Ala Archa</span></div>
+  <div class="route-connector" style="position:relative"><span class="transport-tag">4WD</span></div>
+  <div class="route-stop"><div class="stop-dot" style="background:var(--gold)"></div><span class="stop-name">Song-Köl</span></div>
+  <div class="route-connector horse" style="position:relative"><span class="transport-tag" style="color:#8b6030">🐎 horse</span></div>
+  <div class="route-stop"><div class="stop-dot"></div><span class="stop-name">Issyk-Kul</span></div>
+  <div class="route-connector" style="position:relative"><span class="transport-tag">bus</span></div>
+  <div class="route-stop"><div class="stop-dot"></div><span class="stop-name">Karakol</span></div>
+  <div class="route-connector train" style="position:relative"><span class="transport-tag" style="color:var(--gold)">🚂 train</span></div>
+  <div class="route-stop"><div class="stop-dot" style="background:var(--gold)"></div><span class="stop-name">Jalal-Abad</span></div>
+  <div class="route-connector" style="position:relative"><span class="transport-tag">minibus</span></div>
+  <div class="route-stop"><div class="stop-dot" style="background:#50c878"></div><span class="stop-name">Osh ✈</span></div>
+</div>
+
+<!-- DAYS -->
+<section id="days">
+  <p class="section-label">The Plan</p>
+  <h2 class="section-title reveal">Ten days,<br>one country.</h2>
+  <div class="days-grid">
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">1</span>
+      <span class="day-badge arrive">Arrive</span>
+      <div class="day-location">Bishkek</div>
+      <div class="day-date">Sunday 6 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">✈️</span>Land at Manas — grab a marshrutka into the city</li>
+        <li><span class="act-icon">🌿</span>Wander Ala-Too Square, eat plov at a chaikhana</li>
+        <li><span class="act-icon">🍺</span>Night cap on Erkindik Boulevard</li>
+      </ul>
+      <div class="day-note">Don't over-plan tonight. Bishkek sits at ~800m — let the altitude settle.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">2</span>
+      <span class="day-badge">Mountains</span>
+      <div class="day-location">Ala Archa Gorge</div>
+      <div class="day-date">Monday 7 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🚖</span>Taxi 40 min south to the national park (~500 som)</li>
+        <li><span class="act-icon">🥾</span>Hike up the gorge — no fixed target, go as far as you like</li>
+        <li><span class="act-icon">🦅</span>Watch for lammergeyers and ibex on the upper scree</li>
+      </ul>
+      <div class="day-note">Tien Shan peaks hit 4,500m+ here. 40 minutes from the capital.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">3</span>
+      <span class="day-badge">Remote</span>
+      <div class="day-location">Drive to Song-Köl</div>
+      <div class="day-date">Tuesday 8 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🚐</span>Shared taxi Bishkek → Kochkor (4–5 hrs)</li>
+        <li><span class="act-icon">🛻</span>Hire 4WD from Kochkor — last 80km is dirt over a 3,400m pass</li>
+        <li><span class="act-icon">🏠</span>Arrive Song-Köl at 3,016m — check into a yurt camp</li>
+      </ul>
+      <div class="day-note">Book nothing. Walk up to a yurt camp and ask. Bring layers — drops near 0°C at night.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">4</span>
+      <span class="day-badge">Chill</span>
+      <div class="day-location">Song-Köl Lake</div>
+      <div class="day-date">Wednesday 9 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🐎</span>Full day horse riding along the lake shore</li>
+        <li><span class="act-icon">🥛</span>Try kumis — fermented mare's milk</li>
+        <li><span class="act-icon">⭐</span>Best dark skies you'll ever see. Zero light pollution.</li>
+      </ul>
+      <div class="day-note">The highlight for most people who visit Kyrgyzstan. Stay two nights if it clicks.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">5</span>
+      <span class="day-badge">Lake</span>
+      <div class="day-location">Issyk-Kul Shore</div>
+      <div class="day-date">Thursday 10 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🛻</span>4WD back to Kochkor, marshrutka east to Balykchy</li>
+        <li><span class="act-icon">🏖️</span>Drop to Issyk-Kul near Cholpon-Ata — swim, do nothing</li>
+        <li><span class="act-icon">🐟</span>Grilled chebak fish at a roadside café by the water</li>
+      </ul>
+      <div class="day-note">Issyk-Kul is surrounded by snow peaks on all sides. Never freezes. Water warm by June.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">6</span>
+      <span class="day-badge">East</span>
+      <div class="day-location">Karakol</div>
+      <div class="day-date">Friday 11 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🚐</span>Bus east along the lake shore to Karakol (3 hrs)</li>
+        <li><span class="act-icon">🕌</span>Wooden Russian Orthodox church + Dungan Mosque</li>
+        <li><span class="act-icon">🛒</span>Sunday Animal Market if timing lines up — chaotic and brilliant</li>
+      </ul>
+      <div class="day-note">Karakol is the adventure base of the east. Eat beshbarmak tonight.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">7</span>
+      <span class="day-badge">Trek</span>
+      <div class="day-location">Altyn Arashan Valley</div>
+      <div class="day-date">Saturday 12 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🚙</span>Jeep 30min from Karakol into the valley</li>
+        <li><span class="act-icon">♨️</span>Natural hot springs at the top — soak after the hike</li>
+        <li><span class="act-icon">🐑</span>Wander past shepherd camps on the way back</li>
+      </ul>
+      <div class="day-note">"Golden spring" in Kyrgyz. Primitive rock pools and steam — exactly right.</div>
+    </div>
+
+    <div class="day-card train-day reveal">
+      <span class="day-bg-num">8</span>
+      <span class="day-badge train">🚂 Train Day</span>
+      <div class="day-location">The Big Crossing</div>
+      <div class="day-date">Sunday 13 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🚐</span>Morning marshrutka Karakol → Bishkek (~5 hrs)</li>
+        <li><span class="act-icon">🚂</span>Board Bishkek → Jalal-Abad — 10–12 hrs across the steppe</li>
+        <li><span class="act-icon">🥟</span>Buy samsa and tea from platform vendors at every stop</li>
+      </ul>
+      <div class="day-note">Briefly crosses Uzbekistan — carry your passport. Soviet platskarny carriages. Cheap and unforgettable.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">9</span>
+      <span class="day-badge">South</span>
+      <div class="day-location">Osh</div>
+      <div class="day-date">Monday 14 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🚐</span>Minibus Jalal-Abad → Osh (2 hrs)</li>
+        <li><span class="act-icon">⛰️</span>Climb Sulaiman-Too — sacred mountain in the city centre</li>
+        <li><span class="act-icon">🕌</span>Wander the ancient bazaar — Silk Road energy</li>
+      </ul>
+      <div class="day-note">Osh feels completely different — more Uzbek in culture, ancient, warmer climate.</div>
+    </div>
+
+    <div class="day-card reveal">
+      <span class="day-bg-num">10</span>
+      <span class="day-badge arrive">Fly Home</span>
+      <div class="day-location">Osh → Bishkek → SG</div>
+      <div class="day-date">Tuesday 15 June</div>
+      <ul class="day-activities">
+        <li><span class="act-icon">🌅</span>Dawn walk up Sulaiman-Too — views over Fergana Valley</li>
+        <li><span class="act-icon">🛍️</span>Shyrdak felt rugs from the bazaar — the real craft</li>
+        <li><span class="act-icon">✈️</span>Osh → Bishkek (50 min, TezJet) → SG</li>
+      </ul>
+      <div class="day-note">Take the window seat on every flight. You'll fly directly over the Tien Shan.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map-section">
+  <div class="inner">
+    <p class="section-label">The Route</p>
+    <h2 class="section-title reveal">Where you're going.</h2>
+  </div>
+  <div class="map-container reveal">
+    <svg class="route-map" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .ml{font-family:'Karla',sans-serif;font-size:9px;fill:#6a7a6e}
+        .mc{font-family:'Karla',sans-serif;font-size:8px;fill:#4a5a4e;font-style:italic}
+        .mp{font-family:'Unbounded',sans-serif;font-size:8px;font-weight:700;fill:#080c0a;text-anchor:middle;dominant-baseline:middle}
+        .mlk{font-family:'Karla',sans-serif;font-size:8px;fill:#4a8aaa;font-style:italic;text-anchor:middle}
+        .mtr{font-family:'Karla',sans-serif;font-size:8px;fill:#6a7a6e;font-style:italic}
+      </style>
+      <!-- bg -->
+      <rect width="1000" height="620" fill="#0d1410"/>
+      <!-- Kazakhstan -->
+      <path d="M0,0 L1000,0 L1000,220 Q800,210 600,208 Q400,206 200,212 Q100,215 0,218Z" fill="#131a16"/>
+      <!-- China -->
+      <path d="M760,195 L1000,195 L1000,620 L760,620 Q748,500 752,400 Q756,300 760,195Z" fill="#131a16"/>
+      <!-- Uzbekistan/Tajikistan -->
+      <path d="M0,390 L0,620 L420,620 L420,550 Q350,510 280,470 Q200,425 160,398 Q120,380 80,385Z" fill="#131a16"/>
+      <!-- Kyrgyzstan -->
+      <path d="M175,194 Q220,186 270,183 Q320,180 370,178 Q420,176 470,174 Q520,172 570,172 Q610,170 635,178 Q648,188 645,205 Q640,225 628,242 Q612,260 590,272 Q565,284 538,290 Q510,296 480,298 Q452,300 425,306 Q398,314 375,326 Q352,340 335,356 Q318,372 304,388 Q288,404 270,414 Q248,422 224,422 Q200,420 180,414 Q158,406 140,394 Q120,380 108,362 Q94,342 90,318 Q85,292 90,268 Q96,244 108,222 Q122,203 145,196 Q160,192 175,194Z" fill="#192019"/>
+      <!-- mountain texture lines -->
+      <path d="M175,194 Q250,188 330,184 Q400,180 470,176 Q540,172 600,174 Q625,180 638,192" fill="none" stroke="#1e2a1e" stroke-width="1"/>
+      <path d="M110,220 Q180,210 260,206 Q340,202 420,200 Q500,198 570,196 Q610,196 635,202" fill="none" stroke="#1e2a1e" stroke-width="1.2"/>
+      <path d="M90,258 Q160,246 240,244 Q320,242 400,240 Q480,238 550,238 Q590,240 620,248" fill="none" stroke="#1a2418" stroke-width="1"/>
+      <path d="M88,290 Q155,278 235,278 Q315,278 390,274 Q460,270 520,270 Q565,272 598,280" fill="none" stroke="#1a2418" stroke-width="0.8"/>
+      <path d="M92,318 Q165,306 245,308 Q325,310 400,304 Q465,298 525,300 Q568,304 595,314" fill="none" stroke="#161e16" stroke-width="0.8"/>
+      <!-- snow caps -->
+      <ellipse cx="480" cy="170" rx="20" ry="5" fill="#1e2a22" opacity="0.9"/>
+      <ellipse cx="430" cy="172" rx="15" ry="4" fill="#1e2a22" opacity="0.8"/>
+      <ellipse cx="530" cy="170" rx="18" ry="4" fill="#1e2a22" opacity="0.8"/>
+      <ellipse cx="580" cy="172" rx="14" ry="4" fill="#1e2a22" opacity="0.7"/>
+      <!-- border -->
+      <path d="M175,194 Q220,186 270,183 Q320,180 370,178 Q420,176 470,174 Q520,172 570,172 Q610,170 635,178 Q648,188 645,205 Q640,225 628,242 Q612,260 590,272 Q565,284 538,290 Q510,296 480,298 Q452,300 425,306 Q398,314 375,326 Q352,340 335,356 Q318,372 304,388 Q288,404 270,414 Q248,422 224,422 Q200,420 180,414 Q158,406 140,394 Q120,380 108,362 Q94,342 90,318 Q85,292 90,268 Q96,244 108,222 Q122,203 145,196 Q160,192 175,194Z" fill="none" stroke="#2a3a2a" stroke-width="1.2"/>
+      <!-- Issyk-Kul -->
+      <path d="M438,228 Q470,222 505,220 Q540,218 568,220 Q596,222 614,228 Q626,234 626,242 Q624,250 610,256 Q594,262 572,264 Q548,266 522,265 Q496,264 472,260 Q448,256 436,248 Q428,240 432,233 Q434,230 438,228Z" fill="#0d1e2a"/>
+      <path d="M438,228 Q470,222 505,220 Q540,218 568,220 Q596,222 614,228 Q626,234 626,242 Q624,250 610,256 Q594,262 572,264 Q548,266 522,265 Q496,264 472,260 Q448,256 436,248 Q428,240 432,233 Q434,230 438,228Z" fill="none" stroke="#1a3a4e" stroke-width="0.8"/>
+      <text x="530" y="244" class="mlk">Issyk-Kul</text>
+      <!-- Song-Köl -->
+      <ellipse cx="310" cy="302" rx="20" ry="11" fill="#0d1e2a"/>
+      <ellipse cx="310" cy="302" rx="20" ry="11" fill="none" stroke="#1a3a4e" stroke-width="0.7"/>
+      <text x="310" y="325" class="mlk" font-size="7">Song-Köl</text>
+      <!-- Roads -->
+      <path d="M400,215 Q370,220 355,232 Q342,244 330,260 Q318,278 310,296" fill="none" stroke="#3dff7a" stroke-width="1.8" marker-end="url(#arG)"/>
+      <path d="M400,215 Q390,218 382,224" fill="none" stroke="#3dff7a" stroke-width="1.8" marker-end="url(#arG)"/>
+      <path d="M318,298 Q346,278 374,262 Q394,252 420,244" fill="none" stroke="#8b4500" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arH)"/>
+      <path d="M440,242 Q468,238 498,234 Q516,232 530,231" fill="none" stroke="#3dff7a" stroke-width="1.8" marker-end="url(#arG)"/>
+      <path d="M548,230 Q575,232 598,240 Q610,244 618,250" fill="none" stroke="#3dff7a" stroke-width="1.8" marker-end="url(#arG)"/>
+      <path d="M618,246 Q612,230 608,216 Q604,204 603,194" fill="none" stroke="#3dff7a" stroke-width="1.5" marker-end="url(#arG)"/>
+      <!-- Train arc -->
+      <path d="M615,255 Q580,320 510,368 Q440,414 365,440 Q310,458 255,464" fill="none" stroke="#f0c060" stroke-width="2.2" stroke-dasharray="9,4" marker-end="url(#arT)"/>
+      <!-- Osh leg -->
+      <path d="M248,466 Q224,472 202,474 Q188,476 178,476" fill="none" stroke="#3dff7a" stroke-width="1.8" marker-end="url(#arG)"/>
+      <!-- Fly out -->
+      <path d="M170,474 Q158,460 152,446 Q148,434 148,422" fill="none" stroke="#3080c0" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arF)"/>
+      <!-- Markers -->
+      <defs>
+        <marker id="arG" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#3dff7a"/></marker>
+        <marker id="arT" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#f0c060"/></marker>
+        <marker id="arH" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#8b4500"/></marker>
+        <marker id="arF" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#3080c0"/></marker>
+      </defs>
+      <!-- PINS -->
+      <!-- Bishkek 1-2 -->
+      <circle cx="400" cy="210" r="16" fill="#3dff7a"/>
+      <text x="400" y="210" class="mp">1–2</text>
+      <text x="360" y="200" style="font-family:'Karla',sans-serif;font-size:10px;font-weight:500;fill:#c8d8cc;">Bishkek</text>
+      <!-- Ala Archa -->
+      <circle cx="380" cy="228" r="10" fill="#1a6b35"/>
+      <text x="380" y="228" class="mp" style="font-size:7px;fill:#c8d8cc">AA</text>
+      <!-- Song-Köl 3-4 -->
+      <circle cx="310" cy="302" r="14" fill="#3dff7a"/>
+      <text x="310" y="302" class="mp">3–4</text>
+      <!-- Issyk-Kul 5 -->
+      <circle cx="440" cy="244" r="12" fill="#3dff7a"/>
+      <text x="440" y="244" class="mp">5</text>
+      <!-- 6 -->
+      <circle cx="546" cy="232" r="12" fill="#3dff7a"/>
+      <text x="546" y="232" class="mp">6</text>
+      <!-- Karakol 7 -->
+      <circle cx="619" cy="252" r="12" fill="#3dff7a"/>
+      <text x="619" y="252" class="mp">7</text>
+      <text x="635" y="248" style="font-family:'Karla',sans-serif;font-size:9px;fill:#8a9e8e">Karakol</text>
+      <!-- Altyn Arashan 7★ -->
+      <circle cx="603" cy="190" r="10" fill="#1a3010"/>
+      <text x="603" y="190" class="mp" style="font-size:6px;fill:#3dff7a">7★</text>
+      <text x="616" y="188" style="font-family:'Karla',sans-serif;font-size:8px;fill:#6a7a6e">Altyn Arashan</text>
+      <!-- Train label -->
+      <text x="498" y="370" class="mtr" fill="#f0c060" transform="rotate(16,498,370)">🚂 train 10–12 hrs</text>
+      <!-- Jalal-Abad 8 -->
+      <circle cx="250" cy="466" r="12" fill="#f0c060"/>
+      <text x="250" y="466" class="mp">8</text>
+      <text x="264" y="462" style="font-family:'Karla',sans-serif;font-size:9px;fill:#8a9e8e">Jalal-Abad</text>
+      <!-- Osh 9-10 -->
+      <circle cx="170" cy="476" r="14" fill="#3dff7a"/>
+      <text x="170" y="476" class="mp">9–10</text>
+      <text x="152" y="494" style="font-family:'Karla',sans-serif;font-size:10px;font-weight:500;fill:#c8d8cc;">Osh</text>
+      <!-- Horse label -->
+      <text x="352" y="268" class="mtr" fill="#8b6030" transform="rotate(-22,352,268)">🐎 horse</text>
+      <!-- Transport labels -->
+      <text x="338" y="238" class="mtr" transform="rotate(-56,338,238)" font-size="7px">4WD</text>
+      <text x="476" y="228" class="mtr">bus</text>
+      <text x="574" y="234" class="mtr">bus east</text>
+      <text x="136" y="458" class="mtr" fill="#3080c0">✈ fly</text>
+      <!-- Legend -->
+      <rect x="700" y="460" width="280" height="120" rx="3" fill="#131a16" stroke="#2a3a2a" stroke-width="0.7"/>
+      <text x="714" y="480" style="font-family:'Unbounded',sans-serif;font-size:8px;font-weight:700;fill:#c8d8cc;">LEGEND</text>
+      <line x1="714" y1="494" x2="732" y2="494" stroke="#3dff7a" stroke-width="2" marker-end="url(#arG)"/>
+      <text x="738" y="497" class="ml">Road / marshrutka / 4WD</text>
+      <line x1="714" y1="510" x2="732" y2="510" stroke="#f0c060" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arT)"/>
+      <text x="738" y="513" class="ml">Train</text>
+      <line x1="714" y1="526" x2="732" y2="526" stroke="#8b4500" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arH)"/>
+      <text x="738" y="529" class="ml">Horse ride</text>
+      <line x1="714" y1="542" x2="732" y2="542" stroke="#3080c0" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arF)"/>
+      <text x="738" y="545" class="ml">Fly out</text>
+      <circle cx="716" cy="560" r="5" fill="#3dff7a"/>
+      <text x="726" y="563" class="ml">Pin = day number</text>
+      <!-- Country labels -->
+      <text x="150" y="80" style="font-family:'Karla',sans-serif;font-size:9px;fill:#2a3a2e;font-style:italic">Kazakhstan</text>
+      <text x="860" y="380" style="font-family:'Karla',sans-serif;font-size:9px;fill:#2a3a2e;font-style:italic" transform="rotate(-80,860,380)">China</text>
+      <text x="50" y="520" style="font-family:'Karla',sans-serif;font-size:9px;fill:#2a3a2e;font-style:italic">Uzbekistan</text>
+      <text x="490" y="450" style="font-family:'Karla',sans-serif;font-size:11px;fill:#2a3a2e;font-style:italic;letter-spacing:2px">KYRGYZSTAN</text>
+    </svg>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget">
+  <p class="section-label">Money</p>
+  <h2 class="section-title reveal">What it costs.</h2>
+  <div class="budget-grid">
+    <div class="budget-card reveal">
+      <div class="budget-card-label">In-country total (10 days)</div>
+      <div class="budget-card-value">$620 <span>per person</span></div>
+      <div class="budget-card-note">Accommodation, food, transport, horse ride, activities. Group of 9 splits 4WD and jeep hire.</div>
+    </div>
+    <div class="budget-card reveal">
+      <div class="budget-card-label">Group saves vs solo</div>
+      <div class="budget-card-value" style="color:var(--green)">~$180 <span>per person</span></div>
+      <div class="budget-card-note">4WD to Song-Köl split 9 ways = ~$12 each vs ~$50 solo. Horse hire, jeep, taxis all split too.</div>
+    </div>
+  </div>
+  <table class="budget-table reveal" style="margin-top:2px">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>What's included</th>
+        <th>Per person</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🛏️ Sleep</td>
+        <td>Guesthouses, 2 yurt nights, Bishkek/Osh basic hotel</td>
+        <td>$120</td>
+      </tr>
+      <tr>
+        <td>🚐 Transport</td>
+        <td>Marshrutkas, 4WD to Song-Köl, train ticket, minibuses</td>
+        <td>$140</td>
+      </tr>
+      <tr>
+        <td>🐎 Activities</td>
+        <td>Horse day, Altyn Arashan jeep, Ala Archa, hot springs</td>
+        <td>$80</td>
+      </tr>
+      <tr>
+        <td>🍖 Food</td>
+        <td>3 meals/day at local spots. Yurt meals included in camp price.</td>
+        <td>$200</td>
+      </tr>
+      <tr>
+        <td>📱 Misc</td>
+        <td>SIM card, souvenirs, snacks, park fees, tips</td>
+        <td>$80</td>
+      </tr>
+      <tr>
+        <td><strong>Total in-country</strong></td>
+        <td><span class="budget-note">Cash only past Bishkek. Withdraw som before leaving the city.</span></td>
+        <td>$620</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PACKING -->
+<section id="packing">
+  <p class="section-label">What to bring</p>
+  <h2 class="section-title reveal">Pack list.</h2>
+  <div class="packing-grid">
+
+    <div class="pack-category reveal">
+      <div class="pack-cat-header">
+        <span class="pack-cat-icon">🛰️</span>
+        <span class="pack-cat-title">Safety & Tech</span>
+      </div>
+      <ul class="pack-items">
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Garmin inReach Mini 2</span><span class="pack-badge badge-shared">×1 group</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Goal Zero Nomad 10 solar panel</span><span class="pack-badge badge-shared">×2</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">20,000mAh power bank</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Headtorch + spare batteries</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Maps.me offline download</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Emergency foil bivvy</span><span class="pack-badge badge-rec">rec</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Travel insurance docs (printed)</span><span class="pack-badge badge-must">must</span></li>
+      </ul>
+    </div>
+
+    <div class="pack-category reveal">
+      <div class="pack-cat-header">
+        <span class="pack-cat-icon">🧥</span>
+        <span class="pack-cat-title">Clothing</span>
+      </div>
+      <ul class="pack-items">
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Hardshell rain jacket</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Packable down jacket</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Merino base layers ×2</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Quick-dry hiking trousers ×2</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Warm hat + liner gloves</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Wide-brim sun hat</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Waterproof hiking boots</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Sandals / Crocs</span><span class="pack-badge badge-rec">rec</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Swimwear</span><span class="pack-badge badge-must">must</span></li>
+      </ul>
+    </div>
+
+    <div class="pack-category reveal">
+      <div class="pack-cat-header">
+        <span class="pack-cat-icon">🎒</span>
+        <span class="pack-cat-title">Gear</span>
+      </div>
+      <ul class="pack-items">
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">40–50L backpack (no suitcase)</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">20L day pack</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Sawyer Squeeze water filter</span><span class="pack-badge badge-shared">×2–3</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Sleeping bag liner</span><span class="pack-badge badge-rec">rec</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Dry bags / pack liners</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Microfibre towel</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-name">UV400 sunglasses</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Type C/F adapters</span><span class="pack-badge badge-shared">×3</span></li>
+      </ul>
+    </div>
+
+    <div class="pack-category reveal">
+      <div class="pack-cat-header">
+        <span class="pack-cat-icon">💊</span>
+        <span class="pack-cat-title">Health</span>
+      </div>
+      <ul class="pack-items">
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Group first aid kit</span><span class="pack-badge badge-shared">×1</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Diamox (altitude sickness)</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Ibuprofen + paracetamol</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Imodium + rehydration sachets</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Sunscreen SPF 50+</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">DEET 30%+ insect repellent</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Hand sanitiser + wet wipes</span><span class="pack-badge badge-must">must</span></li>
+      </ul>
+    </div>
+
+    <div class="pack-category reveal">
+      <div class="pack-cat-header">
+        <span class="pack-cat-icon">📄</span>
+        <span class="pack-cat-title">Documents & Money</span>
+      </div>
+      <ul class="pack-items">
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Passport (6+ months validity)</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Passport photocopy ×2</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Kyrgyz som (withdraw Bishkek)</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">USD cash ~$200 emergency</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Local SIM (Manas airport)</span><span class="pack-badge badge-must">must</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Emergency contacts printed</span><span class="pack-badge badge-must">must</span></li>
+      </ul>
+    </div>
+
+    <div class="pack-category reveal">
+      <div class="pack-cat-header">
+        <span class="pack-cat-icon">👥</span>
+        <span class="pack-cat-title">Group Items</span>
+      </div>
+      <ul class="pack-items">
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Garmin inReach Mini 2</span><span class="pack-badge badge-shared">×1</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Solar panels (Goal Zero Nomad)</span><span class="pack-badge badge-shared">×2</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Water filters (Sawyer)</span><span class="pack-badge badge-shared">×3</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Group cash float (~$50pp in som)</span><span class="pack-badge badge-shared">pool</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">Snacks (stock up Green Bazaar Day 1)</span><span class="pack-badge badge-rec">rec</span></li>
+        <li class="pack-item" onclick="toggleItem(this)"><div class="pack-check"></div><span class="pack-name">10m lightweight cord</span><span class="pack-badge badge-rec">rec</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <p class="section-label">Good to know</p>
+  <h2 class="section-title reveal">Before you go.</h2>
+  <div class="tips-grid">
+    <div class="tip-block reveal">
+      <span class="tip-icon">🚐</span>
+      <div class="tip-title">Getting Around</div>
+      <ul class="tip-body">
+        <li>No driving licence needed — marshrutkas everywhere</li>
+        <li>Shared taxis faster, barely more expensive</li>
+        <li>4WD + driver for Song-Köl ~$40–80/day</li>
+        <li>Yandex Go (like Uber) works in Bishkek + Osh</li>
+        <li>Train books up weekends — check schedule early</li>
+      </ul>
+    </div>
+    <div class="tip-block reveal">
+      <span class="tip-icon">💰</span>
+      <div class="tip-title">Cash & Cards</div>
+      <ul class="tip-body">
+        <li>Kyrgyzstan is almost entirely cash</li>
+        <li>ATMs in Bishkek, Karakol, Osh only</li>
+        <li>No ATMs at Song-Köl — withdraw before leaving</li>
+        <li>USD accepted as backup at guesthouses</li>
+        <li>Notify your bank before travelling</li>
+      </ul>
+    </div>
+    <div class="tip-block reveal">
+      <span class="tip-icon">⛰️</span>
+      <div class="tip-title">Altitude</div>
+      <ul class="tip-body">
+        <li>Song-Köl is 3,016m — hits fast from Singapore</li>
+        <li>Headache + fatigue normal on days 3–4</li>
+        <li>Diamox prescription needed — see GP before trip</li>
+        <li>Hydrate constantly, go slow on arrival</li>
+        <li>Afternoon storms in mountains — go out early</li>
+      </ul>
+    </div>
+    <div class="tip-block reveal">
+      <span class="tip-icon">🏠</span>
+      <div class="tip-title">Sleep</div>
+      <ul class="tip-body">
+        <li>CBT guesthouses nationwide, very cheap</li>
+        <li>Song-Köl yurt camps ~$15–20 with meals</li>
+        <li>Walk up and ask — no booking needed</li>
+        <li>Yurts have blankets but bring a liner</li>
+        <li>Camping fine almost everywhere</li>
+      </ul>
+    </div>
+    <div class="tip-block reveal">
+      <span class="tip-icon">🐎</span>
+      <div class="tip-title">Horse Riding</div>
+      <ul class="tip-body">
+        <li>Arrange through your yurt host at Song-Köl</li>
+        <li>Wear hiking trousers not shorts</li>
+        <li>Long socks over trouser bottoms</li>
+        <li>Sunscreen on neck + back of hands</li>
+        <li>Half day ~$15, full day ~$25 per person</li>
+      </ul>
+    </div>
+    <div class="tip-block reveal">
+      <span class="tip-icon">📱</span>
+      <div class="tip-title">Comms & Safety</div>
+      <ul class="tip-body">
+        <li>iPhone satellite SOS does NOT work in Kyrgyzstan</li>
+        <li>Garmin inReach uses Iridium — works everywhere</li>
+        <li>No phone signal at Song-Köl at all</li>
+        <li>Beeline or MegaCom SIM for best rural coverage</li>
+        <li>Download Maps.me before leaving Singapore</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-title">KGZ <span>2027</span></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:4px;">10 days · 9 people · one country</p>
+  </div>
+  <div style="text-align:right">
+    <p class="footer-meta">Bishkek → Song-Köl → Karakol → Osh</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:4px;">June 6–15, 2027</p>
+  </div>
+</footer>
+
+<script>
+// ── HERO CANVAS — animated mountain silhouette ──
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, t = 0;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function drawMountains() {
+  ctx.clearRect(0, 0, W, H);
+
+  // back range
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  const pts1 = [
+    [0, H*0.55], [W*0.05, H*0.48], [W*0.1, H*0.52],
+    [W*0.18, H*0.38], [W*0.25, H*0.44], [W*0.33, H*0.3],
+    [W*0.4, H*0.36], [W*0.48, H*0.22], [W*0.55, H*0.28],
+    [W*0.63, H*0.18], [W*0.7, H*0.24], [W*0.78, H*0.14],
+    [W*0.85, H*0.2], [W*0.92, H*0.16], [W, H*0.22], [W, H]
+  ];
+  pts1.forEach(([x, y]) => {
+    const wave = Math.sin(t * 0.3 + x * 0.002) * 4;
+    ctx.lineTo(x, y + wave);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(16,26,18,0.6)';
+  ctx.fill();
+
+  // snow peaks
+  [[W*0.48, H*0.22], [W*0.63, H*0.18], [W*0.78, H*0.14], [W*0.33, H*0.3]].forEach(([px, py]) => {
+    const wave = Math.sin(t * 0.3 + px * 0.002) * 4;
+    ctx.beginPath();
+    ctx.moveTo(px - 30, py + 30 + wave);
+    ctx.lineTo(px, py + wave);
+    ctx.lineTo(px + 30, py + 30 + wave);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(232,240,236,0.12)';
+    ctx.fill();
+  });
+
+  // mid range
+  ctx.beginPath();
+  const pts2 = [
+    [0, H*0.68], [W*0.08, H*0.62], [W*0.15, H*0.66],
+    [W*0.22, H*0.54], [W*0.3, H*0.6], [W*0.38, H*0.48],
+    [W*0.45, H*0.54], [W*0.52, H*0.44], [W*0.6, H*0.50],
+    [W*0.68, H*0.42], [W*0.75, H*0.48], [W*0.82, H*0.44],
+    [W*0.9, H*0.50], [W, H*0.46], [W, H]
+  ];
+  pts2.forEach(([x, y]) => {
+    const wave = Math.sin(t * 0.25 + x * 0.0015 + 1) * 3;
+    ctx.lineTo(x, y + wave);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(18,28,20,0.7)';
+  ctx.fill();
+
+  // fore hills
+  ctx.beginPath();
+  const pts3 = [
+    [0, H*0.78], [W*0.12, H*0.74],
+    [W*0.28, H*0.7], [W*0.45, H*0.72],
+    [W*0.62, H*0.68], [W*0.78, H*0.71],
+    [W*0.9, H*0.74], [W, H*0.72], [W, H]
+  ];
+  pts3.forEach(([x, y]) => {
+    const wave = Math.sin(t * 0.2 + x * 0.001 + 2) * 2;
+    ctx.lineTo(x, y + wave);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(13,20,14,0.85)';
+  ctx.fill();
+
+  // stars
+  if (t === 0) {
+    canvas._stars = Array.from({length:120}, () => ({
+      x: Math.random() * W, y: Math.random() * H * 0.6,
+      r: Math.random() * 1.2, o: Math.random()
+    }));
+  }
+  canvas._stars?.forEach(s => {
+    const twinkle = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.8 + s.x));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,220,210,${s.o * twinkle * 0.6})`;
+    ctx.fill();
+  });
+}
+
+function animate() {
+  t += 0.02;
+  drawMountains();
+  requestAnimationFrame(animate);
+}
+
+resize();
+window.addEventListener('resize', resize);
+animate();
+
+// ── PACK ITEM TOGGLE ──
+function toggleItem(el) {
+  el.classList.toggle('checked');
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
